@@ -1,0 +1,34 @@
+# corpus and derived data never go in git
+data/*
+!data/.gitkeep
+!data/README.md
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# third-party source material: cited in research/SOURCES.md, not redistributed.
+# The PDFs, raw page dumps, scraped HTML and extracted full text are other people's
+# copyrighted work as well as noise — only our own notes (SOURCES.md, brief.md) ship.
+research/*.pdf
+research/*.raw
+research/*.html
+research/*.txt
+research/get.sh
+
+# secrets and local config
+.env
+.env.*
+*.pem
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# local
+.DS_Store
+*.log
+.idea/
+.vscode/

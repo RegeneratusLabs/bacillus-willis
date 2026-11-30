@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bacilluswillis.local/schemas/decision.schema.json",
+  "title": "Bacillus Willis — sample assessment",
+  "description": "The only object the report layer may read. Produced from aggregated observations (and, once it exists, reference-library position). It reports functional groups and the bacterial/fungal balance. There is deliberately no succession-stage label.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "groups", "balance", "structure", "uncertainty", "references", "provenance"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bacteria", "fungi", "protozoa", "nematodes", "rotifers"],
+      "properties": {
+        "bacteria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["abundance", "diversity", "activity", "confidence"],
+          "properties": {
+            "abundance": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "diversity": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "activity": { "type": "integer", "minimum": 0, "maximum": 2 },
+            "confidence": { "type": "string", "enum": ["low", "medium", "high"] }
+          }
+        },
+        "fungi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["abundance", "robustness", "network", "confidence"],
+          "properties": {
+            "abundance": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "robustness": { "type": "integer", "minimum": 0, "maximum": 2 },
+            "network": { "type": "integer", "minimum": 0, "maximum": 2 },
+            "confidence": { "type": "string", "enum": ["low", "medium", "high"] }
+          }
+        },
+        "protozoa": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["types", "types_seen", "activity", "confidence"],
+          "properties": {
+            "types": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "description": "0 none, 1 = 1-2 types, 2 = 3-4, 3 = 5-10, 4 = >10."
+            },
+            "types_seen": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["flagellate", "amoeba", "testate_amoeba", "ciliate"] },
+              "uniqueItems": true
+            },
+            "activity": { "type": "integer", "minimum": 0, "maximum": 2 },
+            "confidence": { "type": "string", "enum": ["low", "medium", "high"] }
+          }
+        },
+        "nematodes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["present"],
+          "properties": { "present": { "type": "boolean" } }
+        },
+        "rotifers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["present"],
+          "properties": { "present": { "type": "boolean" } }
+        }
+      }
+    },
+    "balance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence", "bacterial_score", "fungal_score"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": ["bacterial_leaning", "balanced", "fungal_leaning"],
+          "description": "Visual balance band derived from the group observations. Never a biomass ratio."
+        },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+        "bacterial_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fungal_score": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "confidence"],
+      "properties": {
+        "band": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "reasons", "second_look"],
+      "properties": {
+        "level": { "type": "string", "enum": ["low", "medium", "high"] },
+        "reasons": { "type": "array", "items": { "type": "string" } },
+        "second_look": {
+          "type": "array",
+          "items": { "type": "string" },
+          "maxItems": 3
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clip_id", "distance"],
+        "properties": {
+          "clip_id": { "type": "string" },
+          "distance": { "type": "number", "minimum": 0 }
+        }
+      },
+      "maxItems": 3
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["perception_model", "decision_model", "prompt_version", "created_at"],
+      "properties": {
+        "perception_model": { "type": "string" },
+        "decision_model": { "type": "string" },
+        "prompt_version": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

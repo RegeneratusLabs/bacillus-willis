@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "clip_id": "ref_0042",
+  "sample_id": "smp_0017",
+  "file": "data/references/ref_0042/clip.mp4",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "duration_s": 14.2,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "capture": {
+    "magnification": "400x",
+    "device": "Pixel 6 at eyepiece",
+    "soil_depth_cm": 5,
+    "soil_water_ratio": "5g:145g",
+    "rest_hours": 48,
+    "composite_samples": 3,
+    "fields": 3,
+    "notes": "Second field was mostly mineral grains; kept clips are fields 1 and 3."
+  },
+  "context": "pasture",
+  "site": {
+    "country": "AU",
+    "region": "Northern Rivers"
+  },
+  "quality": {
+    "focus": 2,
+    "exposure": 3,
+    "usable_seconds": 11.5,
+    "artefacts": [
+      "colour_cast"
+    ]
+  },
+  "label": {
+    "bin": 4,
+    "stage": "middle",
+    "confidence": "medium",
+    "labeller": "JS",
+    "labelled_at": "2026-11-27"
+  },
+  "licence": {
+    "type": "own",
+    "holder": "Josh S.",
+    "permission_documented": true
+  },
+  "consent": {
+    "given": true,
+    "scope": "reference library and model training; local only"
+  },
+  "split": "train"
+}

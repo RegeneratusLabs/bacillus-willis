@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bacilluswillis.local/schemas/observation.schema.json",
+  "title": "Bacillus Willis \u2014 per-observation report (3-frame strip)",
+  "description": "What the perception model reports for one observation: three frames of the same field at t, t+0.5 s and t+1.0 s, sent together. Movement is the primary cue for protozoa and activity, which a single still cannot show. Ordinals 0-4 map onto the Soil Food Web four-band vocabulary: 0 absent/poor, 1 poor, 2 adequate, 3 good, 4 excellent/dominant. Every field is required; an observation that is not a micrograph still carries values, which downstream code ignores when is_micrograph is false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "is_micrograph",
+    "magnification",
+    "bacteria_density",
+    "bacteria_diversity",
+    "bacteria_activity",
+    "fungi_presence",
+    "hyphal_robustness",
+    "fungal_network",
+    "protozoa_types",
+    "protozoa_activity",
+    "ciliates_present",
+    "nematodes_present",
+    "rotifers_present",
+    "aggregate_structure",
+    "clutter",
+    "image_quality"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "is_micrograph": {
+      "type": "boolean",
+      "description": "True only for a brightfield microscope image of a soil/compost wet mount. False for talking heads, title cards, slide overlays, screenshots, diagrams and any other non-micrograph content."
+    },
+    "magnification": {
+      "type": "string",
+      "enum": [
+        "100x",
+        "400x",
+        "other",
+        "unknown"
+      ],
+      "description": "Total magnification as stated by the user or read from the image context. Never guess silently; 'unknown' is a valid answer and must lower downstream confidence."
+    },
+    "bacteria_density": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "0 absent, 1 sparse (must search), 2 adequate, 3 dense, 4 very dense / dominant haze. Judge density, not number of cells."
+    },
+    "bacteria_diversity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "0 uniform / one cell type, 1 a few types, 2 several types, 3 many types (rods, cocci, spirals, filaments)."
+    },
+    "bacteria_activity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "0 no visible movement, 1 slight movement, 2 clearly active movement. Movement may be indicated by moving particles."
+    },
+    "fungi_presence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "0 none, 1 traces / thin pale fragments, 2 scattered, 3 frequent, 4 dominant network."
+    },
+    "hyphal_robustness": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "0 thin and pale or clear, 1 mixed, 2 robust and dark. Relative only; do not report micrometres without calibration."
+    },
+    "fungal_network": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "0 no network, 1 fragments or short strands, 2 connected network or large robust strands."
+    },
+    "protozoa_types": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Diversity of protozoan TYPES seen across the sample, not individuals. 0 none, 1 = 1-2 types, 2 = 3-4 types, 3 = 5-10 types, 4 = more than 10 types."
+    },
+    "protozoa_activity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "0 none, 1 slow or occasional, 2 active and easy to find."
+    },
+    "ciliates_present": {
+      "type": "boolean",
+      "description": "Ciliates visible. High ciliate presence may indicate anaerobic conditions; flag it, do not quantify it."
+    },
+    "nematodes_present": {
+      "type": "boolean",
+      "description": "Nematodes visible. Observed, never enumerated."
+    },
+    "rotifers_present": {
+      "type": "boolean",
+      "description": "Rotifers visible. Observed, never enumerated."
+    },
+    "aggregate_structure": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "0 loose, cluttered, few or no aggregates, much pale non-living material; 1 some stronger darker aggregates; 2 organised with open space; 3 large dark aggregates dominate with plenty of clean open space."
+    },
+    "clutter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "Non-living material load: mineral grains, root hairs, bubbles, debris. 0 clean field, 3 heavily cluttered."
+    },
+    "image_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "focus",
+        "exposure",
+        "artefacts"
+      ],
+      "properties": {
+        "focus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "0 unusable blur, 1 mostly soft, 2 usable, 3 sharp."
+        },
+        "exposure": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "0 unusable (black or blown), 1 poor, 2 usable, 3 well exposed."
+        },
+        "artefacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "bubble",
+              "dust",
+              "vignette",
+              "colour_cast",
+              "compression",
+              "screen_capture",
+              "overlay_text",
+              "other"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Visible artefacts that could bias the observation."
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "Optional free-text observation. Never used to derive the stage; kept for human review and report colour."
+    },
+    "unsure_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "magnification",
+          "bacteria_density",
+          "bacteria_diversity",
+          "bacteria_activity",
+          "fungi_presence",
+          "hyphal_robustness",
+          "fungal_network",
+          "protozoa_types",
+          "protozoa_activity",
+          "aggregate_structure",
+          "clutter"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Fields the observer found genuinely ambiguous in this strip. Used to route the observation to human review; it does not change the values."
+    }
+  }
+}

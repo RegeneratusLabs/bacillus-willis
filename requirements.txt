@@ -1,0 +1,5 @@
+# Runtime deps for the Phase 0 tooling.
+# The model stack (ms-swift, transformers, vLLM) is installed separately on rented GPUs;
+# do not pin it here.
+pillow>=10
+jsonschema>=4.20

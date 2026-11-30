@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bacilluswillis.local/schemas/reference.schema.json",
+  "title": "Bacillus Willis \u2014 reference library clip",
+  "description": "One standardised reference clip. The label is an ordinal bin (1 = most bacterial, 6 = most fungal) produced by anchor-based sorting; the stage name is added only after the bands are named by an expert. Consent and licence are required fields, not metadata afterthoughts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "clip_id",
+    "sample_id",
+    "file",
+    "duration_s",
+    "capture",
+    "context",
+    "quality",
+    "label",
+    "licence",
+    "consent",
+    "split"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^ref_[0-9]{4}$",
+      "description": "Stable identifier, e.g. ref_0007. Never reuse."
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^smp_[0-9]{4}$",
+      "description": "The sample this clip belongs to. Splits and leakage control use sample_id, never clip_id: clips from one slide are not independent."
+    },
+    "file": {
+      "type": "string",
+      "description": "Path relative to the project root."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Computed when the clip is ingested; used for dedup and integrity."
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magnification",
+        "device",
+        "soil_depth_cm",
+        "soil_water_ratio",
+        "rest_hours",
+        "composite_samples"
+      ],
+      "properties": {
+        "magnification": {
+          "type": "string",
+          "enum": [
+            "100x",
+            "400x",
+            "other"
+          ]
+        },
+        "device": {
+          "type": "string",
+          "description": "e.g. 'Pixel 6 at eyepiece', 'Bresser ocular camera'."
+        },
+        "soil_depth_cm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soil_water_ratio": {
+          "type": "string",
+          "description": "e.g. '5g:145g'."
+        },
+        "rest_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "composite_samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fields": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 280
+        }
+      }
+    },
+    "context": {
+      "type": "string",
+      "enum": [
+        "tilled_annual",
+        "pasture",
+        "orchard",
+        "forest",
+        "compost",
+        "garden",
+        "other"
+      ],
+      "description": "Management context, which is what is known about the soil. It is NOT the stage label."
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "focus",
+        "exposure",
+        "usable_seconds"
+      ],
+      "properties": {
+        "focus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "exposure": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "usable_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "artefacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bin",
+        "labeller",
+        "labelled_at"
+      ],
+      "properties": {
+        "bin": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "1 = most bacterial, 6 = most fungal. Produced by anchor-based sorting, not by absolute scoring."
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "pioneer",
+            "middle",
+            "climax"
+          ],
+          "description": "Filled only when the bins are named by an expert. Bins 1-2 pioneer, 3-4 middle, 5-6 climax is the starting cut."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "labeller": {
+          "type": "string",
+          "description": "Initials or identifier."
+        },
+        "labelled_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "licence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "holder",
+        "permission_documented"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "own",
+            "cc_by",
+            "cc_by_sa",
+            "permission",
+            "unknown"
+          ]
+        },
+        "holder": {
+          "type": "string"
+        },
+        "permission_documented": {
+          "type": "boolean"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "given",
+        "scope"
+      ],
+      "properties": {
+        "given": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string",
+          "description": "What the contributor agreed to, in plain words, e.g. 'reference library + model training, local only'."
+        }
+      }
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "val",
+        "test"
+      ],
+      "description": "Assigned by clip and by context strata. Never changed after the golden set is frozen."
+    }
+  }
+}

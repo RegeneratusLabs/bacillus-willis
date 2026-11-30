@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "is_micrograph": true,
+  "magnification": "400x",
+  "bacteria_density": 3,
+  "bacteria_diversity": 1,
+  "bacteria_activity": 1,
+  "fungi_presence": 2,
+  "hyphal_robustness": 1,
+  "fungal_network": 0,
+  "protozoa_types": 2,
+  "protozoa_activity": 2,
+  "ciliates_present": false,
+  "nematodes_present": true,
+  "rotifers_present": false,
+  "aggregate_structure": 1,
+  "clutter": 2,
+  "image_quality": {
+    "focus": 3,
+    "exposure": 2,
+    "artefacts": ["bubble", "colour_cast"]
+  },
+  "notes": "Dense small rods, two flagellates, one nematode crossing lower third."
+}
